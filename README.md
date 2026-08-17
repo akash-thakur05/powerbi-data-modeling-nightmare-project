@@ -12,14 +12,14 @@ Course reference: *Data Modeling in Power BI Full Course for Beginners* by Data 
 ## 🧩 Before: The Raw ("Nightmare") Data Model
 23 unrelated staging tables imported as-is from source files — no relationships, inconsistent naming (PascalCase, camelCase, raw column headers), duplicate tables (`Sheet1` vs `shipments`), hidden dimensions inside fact tables, header/detail tables not linked (`ORDERS_2025`, `ORDERS_2026`, `order_line_items`, `INVOICES`, `invoice_lines`, `payments`, `CAMPAIGN_LOG`, `campaign_skus`, etc.), and several tables with no keys at all.
 
-![Raw disconnected data model](screenshots/before_raw_model.png)
+![Raw disconnected data model](before_raw_model.png)
 
 ---
 
 ## ✅ After: The Final Star Schema
 A clean galaxy schema (multiple fact tables sharing conformed dimensions) with correct cardinality (1-to-many), single-direction filters flowing from dimensions → facts, and no direct fact-to-fact relationships.
 
-![Final clean star schema](screenshots/after_star_schema.png)
+![Final clean star schema](after_star_schema.png)
 
 **Fact tables:**
 - `fact_sales` — grain: one line item per order (core transactional fact)
